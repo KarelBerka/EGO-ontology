@@ -1,0 +1,83 @@
+{
+  "@context": {
+    "ego": "http://biosim.cz/ontology/EGO_",
+    "edam": "http://edamontology.org/",
+    "mdo": "http://emx.molsim.org/ontology#MOLSIM_",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "ConformationalEnsemble": "ego:000000",
+    "EnsembleGenerator": "ego:010000",
+    "PhysicsBasedGenerator": "ego:011000",
+    "MachineLearningGenerator": "ego:012000",
+    "ScoreDiffusionGenerator": "ego:012100",
+    "FlowMatchingGenerator": "ego:012200",
+    "SubsamplingMLGenerator": "ego:012300",
+    "VariationalLatentGenerator": "ego:012400",
+    "TransformerAutoregressiveGenerator": "ego:012500",
+    "HybridGenerator": "ego:013000",
+    "ExperimentalEnsemble": "ego:014000",
+    "generatorName": {
+      "@id": "ego:010000",
+      "@type": "xsd:string"
+    },
+    "targetPdbId": {
+      "@id": "edam:data_1460",
+      "@type": "xsd:string"
+    },
+    "targetUniProtId": {
+      "@id": "edam:data_3021",
+      "@type": "xsd:string"
+    },
+    "ensembleSize": {
+      "@id": "mdo:000102",
+      "@type": "xsd:integer"
+    },
+    "diffusionSteps": {
+      "@id": "ego:000101",
+      "@type": "xsd:integer"
+    },
+    "flowStepSize": {
+      "@id": "ego:000102",
+      "@type": "xsd:float"
+    },
+    "msaSubsamplingDepth": {
+      "@id": "ego:000103",
+      "@type": "xsd:integer"
+    },
+    "latentTemperature": {
+      "@id": "ego:000104",
+      "@type": "xsd:float"
+    },
+    "physicalClashScore": {
+      "@id": "ego:044100",
+      "@type": "xsd:float"
+    },
+    "rmsfProfile": {
+      "@id": "ego:041200",
+      "@type": "xsd:string"
+    },
+    "dfiProfile": {
+      "@id": "ego:041300",
+      "@type": "xsd:string"
+    },
+    "dccmMatrix": {
+      "@id": "ego:041400",
+      "@type": "xsd:string"
+    },
+    "wassersteinDistanceW2": {
+      "@id": "ego:041500",
+      "@type": "xsd:float"
+    }
+  },
+  "@type": "ConformationalEnsemble",
+  "generatorName": "BioEmu",
+  "generatorCategory": "ScoreDiffusionGenerator",
+  "targetPdbId": "1DHA",
+  "targetUniProtId": "P0A3G3",
+  "ensembleSize": 150,
+  "diffusionSteps": 500,
+  "physicalClashScore": 0.012,
+  "rmsfProfile": "https://biosim.cz/api/v1/ensembles/1dha_bioemu/rmsf.json",
+  "dfiProfile": "https://biosim.cz/api/v1/ensembles/1dha_bioemu/dfi.json",
+  "dccmMatrix": "https://biosim.cz/api/v1/ensembles/1dha_bioemu/dccm.json",
+  "wassersteinDistanceW2": 0.34
+}

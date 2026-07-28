@@ -1,0 +1,116 @@
+format-version: 1.4
+data-version: 1.0.0
+ontology: ego
+auto-generated-by: Biosim.cz Ontology Curator
+
+[Term]
+id: EGO:000000
+name: Conformational Ensemble
+def: "A statistical or time-resolved distribution of three-dimensional molecular structures representing the conformational flexibility of a biological macromolecule." [EDAM:data_3870]
+xref: EDAM:data_3870
+
+[Term]
+id: EGO:010000
+name: Ensemble Generator
+def: "A computational algorithm, physical simulation framework, or experimental protocol used to sample conformational ensembles." [EDAM:operation_2476]
+is_a: EGO:000000
+xref: EDAM:operation_2476
+
+[Term]
+id: EGO:011000
+name: Physics-Based Generator
+def: "Generators based on physical force fields and integration of equations of motion or stochastic sampling." [CHMO:0000095]
+is_a: EGO:010000
+xref: CHMO:0000095
+
+[Term]
+id: EGO:011100
+name: Explicit Solvent Molecular Dynamics
+def: "All-atom MD simulation performed in explicit aqueous solvent boxes (e.g., GROMACS, AMBER, OpenMM, NAMD)." [CHMO:0000096]
+is_a: EGO:011000
+xref: CHMO:0000096
+
+[Term]
+id: EGO:011200
+name: Enhanced Sampling Molecular Dynamics
+def: "MD methods utilizing biased potentials or temperature scaling to accelerate conformational transition sampling (e.g., REMD, Metadynamics, GaMD)." []
+is_a: EGO:011000
+
+[Term]
+id: EGO:011300
+name: Coarse-Grained Molecular Dynamics
+def: "Simulations mapping groups of atoms into effective pseudo-beads to extend simulation timescales (e.g., MARTINI, SIRAH)." []
+is_a: EGO:011000
+
+[Term]
+id: EGO:012000
+name: Machine Learning Ensemble Generator
+def: "Generative machine learning models trained on structural data or physical trajectories to output conformational ensembles directly from sequence or structure." []
+is_a: EGO:010000
+
+[Term]
+id: EGO:012100
+name: Score and Diffusion Generator
+def: "Generative diffusion models sampling conformational space by reversing a continuous stochastic differential equation (e.g., BioEmu, Str2Str, EigenFold)." []
+is_a: EGO:012000
+
+[Term]
+id: EGO:012200
+name: Flow Matching Generator
+def: "Continuous normalizing flow models learning deterministic vector fields between simple distributions and protein state space (e.g., ESMFlow, AlphaFlow, FlowFold)." []
+is_a: EGO:012000
+
+[Term]
+id: EGO:012300
+name: Subsampling ML Generator
+def: "Methodologies generating diverse structures by perturbing or subsampling multiple sequence alignments (MSAs) or templates fed into deep learning predictors (e.g., AF2-MSA, ColabFold-subsampling, SPEAD, AF-Cluster)." []
+is_a: EGO:012000
+
+[Term]
+id: EGO:012400
+name: Variational Latent Space Generator
+def: "Generators operating in low-dimensional continuous latent representations using Variational Autoencoders or GANs (e.g., DynamicVAE, DiGA, IdpGAN)." []
+is_a: EGO:012000
+
+[Term]
+id: EGO:012500
+name: Transformer Autoregressive Generator
+def: "Autoregressive attention models predicting sequential structural tokens or conformational distributions (e.g., SAM(t))." []
+is_a: EGO:012000
+
+[Term]
+id: EGO:013000
+name: Hybrid and Multiscale Generator
+def: "Workflows integrating ML predictions with physical relaxation, Markov State Models (MSMs), or ML-seeded MD trajectories." []
+is_a: EGO:010000
+
+[Term]
+id: EGO:014000
+name: Experimental Ensemble Generator
+def: "Structural ensembles derived directly from experimental measurements (e.g., NMR ensembles, Cryo-EM 3D flexibility distributions, SAXS EOM)." []
+is_a: EGO:010000
+
+[Term]
+id: EGO:020000
+name: Biophysical Context and Target
+def: "The biological system, structural state, or environmental conditions under which the ensemble is generated." []
+is_a: EGO:000000
+
+[Term]
+id: EGO:030000
+name: Ensemble Metadata and Execution Parameters
+def: "Technical parameters, control options, force fields, and sampling settings governing ensemble generation." []
+is_a: EGO:000000
+
+[Term]
+id: EGO:040000
+name: Dynamical Descriptors and Quality Metrics
+def: "Quantitative physical descriptors, flexibility profiles, covariance matrices, and steric quality metrics evaluated over an ensemble." []
+is_a: EGO:000000
+
+[Term]
+id: EGO:044100
+name: Physical Clash Score
+def: "Optional quality metric: ratio of severe steric overlaps or C-alpha clash distance violations (<2.0 Angstrom) per conformation." [EDAM:data_3914]
+is_a: EGO:040000
+xref: EDAM:data_3914

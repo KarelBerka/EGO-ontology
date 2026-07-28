@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EGO — Ensemble Generators Ontology Browser | Biosim.cz</title>
+  <meta name="description" content="Official Ontology & Vocabulary Browser for Molecular Conformational Ensemble Generators, Simulation Parameters, and Dynamical Descriptors in Biosim.cz." />
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-dark: #090d16;
+      --bg-card: rgba(18, 26, 43, 0.75);
+      --bg-card-hover: rgba(28, 40, 66, 0.85);
+      --border-color: rgba(66, 99, 148, 0.25);
+      --border-accent: rgba(99, 179, 237, 0.5);
+      
+      --accent-cyan: #00f2fe;
+      --accent-blue: #4facfe;
+      --accent-purple: #9d4edd;
+      --accent-green: #00f5d4;
+      --accent-orange: #ff9e00;
+
+      --text-main: #f0f4f8;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+
+      --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(0, 242, 254, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 85% 85%, rgba(157, 78, 221, 0.08) 0%, transparent 40%);
+      background-attachment: fixed;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Header */
+    header {
+      border-bottom: 1px solid var(--border-color);
+      background: rgba(9, 13, 22, 0.85);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 1rem 2rem;
+    }
+
+    .header-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo-group {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .logo-badge {
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+      color: #000;
+      font-weight: 800;
+      font-size: 1.1rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 8px;
+      letter-spacing: 1px;
+    }
+
+    .logo-title h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, #fff, #94a3b8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .logo-title p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-cyan);
+    }
+
+    /* Main Content Layout */
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    /* Hero Search Bar */
+    .hero {
+      text-align: center;
+      margin: 2rem 0 3rem;
+    }
+
+    .hero h2 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-bottom: 0.75rem;
+      background: linear-gradient(135deg, #ffffff 30%, var(--accent-blue) 70%, var(--accent-cyan) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      max-width: 750px;
+      margin: 0 auto 2rem;
+      font-size: 1.05rem;
+    }
+
+    .search-box {
+      position: relative;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 1.1rem 1.5rem 1.1rem 3.2rem;
+      border-radius: 14px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      backdrop-filter: blur(16px);
+      color: #fff;
+      font-size: 1.05rem;
+      font-family: var(--font-sans);
+      outline: none;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 24px rgba(0, 242, 254, 0.25);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 1.2rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 1.2rem;
+    }
+
+    .quick-stats {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 1.5rem;
+    }
+
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-color);
+      padding: 0.4rem 1rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .stat-pill span {
+      color: var(--accent-cyan);
+      font-weight: 700;
+    }
+
+    /* Main Sections Grid */
+    .sections-grid {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 2rem;
+
+    }
+
+    @media (max-width: 1024px) {
+      .sections-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 1.5rem;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--text-main);
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 0.75rem;
+    }
+
+    /* Tree View Navigation */
+    .tree-nav {
+      list-style: none;
+    }
+
+    .tree-item {
+      margin-bottom: 0.35rem;
+    }
+
+    .tree-node {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.6rem 0.8rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: background 0.15s;
+    }
+
+    .tree-node:hover {
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .tree-node.active {
+      background: rgba(0, 242, 254, 0.15);
+      border-left: 3px solid var(--accent-cyan);
+    }
+
+    .tree-label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+
+      font-weight: 500;
+    }
+
+    .tree-badge {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      color: var(--accent-blue);
+    }
+
+    .tree-sub {
+      margin-left: 1.2rem;
+      padding-left: 0.5rem;
+      border-left: 1px solid var(--border-color);
+      display: none;
+    }
+
+    .tree-sub.open {
+      display: block;
+    }
+
+    /* Term Details & Matrix Area */
+    .tab-bar {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 0.5rem;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 0.6rem 1.2rem;
+      font-size: 0.95rem;
+      font-family: var(--font-sans);
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 8px;
+      transition: all 0.2s;
+    }
+
+    .tab-btn:hover {
+      color: #fff;
+    }
+
+    .tab-btn.active {
+      background: rgba(0, 242, 254, 0.12);
+      color: var(--accent-cyan);
+    }
+
+    /* Terms Grid */
+    .terms-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .term-card {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.25rem;
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s, background 0.2s;
+    }
+
+    .term-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-accent);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .term-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 0.6rem;
+    }
+
+    .term-id {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent-cyan);
+      background: rgba(0, 242, 254, 0.1);
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    .term-category {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-dim);
+      background: rgba(255, 255, 255, 0.05);
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+    }
+
+    .term-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 0.4rem;
+    }
+
+    .term-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-bottom: 0.8rem;
+    }
+
+    .term-xref {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .xref-badge {
+      font-size: 0.7rem;
+      font-family: var(--font-mono);
+      color: var(--accent-purple);
+      background: rgba(157, 78, 221, 0.12);
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+    }
+
+    /* Matrix Table View */
+    .table-container {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    table.matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      text-align: left;
+    }
+
+    table.matrix-table th, table.matrix-table td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border-color);
+      border-right: 1px solid rgba(255, 255, 255, 0.03);
+      white-space: nowrap;
+    }
+
+    table.matrix-table th {
+      background: rgba(18, 26, 43, 0.95);
+      color: var(--text-main);
+      font-weight: 700;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    table.matrix-table tr:hover td {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .code-cell {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent-green);
+      background: rgba(0, 245, 212, 0.05);
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      display: inline-block;
+      max-width: 260px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Term Modal Drawer */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-body {
+      background: #0d1322;
+      border: 1px solid var(--border-accent);
+      border-radius: 20px;
+      max-width: 800px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 2rem;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      color: #fff;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-close:hover {
+      background: rgba(255, 0, 0, 0.3);
+    }
+
+    .snippet-box {
+      background: #050811;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--accent-blue);
+      overflow-x: auto;
+      margin-top: 1rem;
+    }
+
+    /* Download Section */
+    .download-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .btn-download {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      background: linear-gradient(135deg, rgba(0, 242, 254, 0.15), rgba(79, 172, 254, 0.15));
+      border: 1px solid var(--border-accent);
+      color: #fff;
+      padding: 0.9rem 1.2rem;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: all 0.25s;
+    }
+
+    .btn-download:hover {
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+      color: #000;
+      box-shadow: 0 0 20px rgba(0, 242, 254, 0.4);
+      transform: translateY(-2px);
+    }
+
+    footer {
+      border-top: 1px solid var(--border-color);
+      padding: 2rem;
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 0.85rem;
+      margin-top: 4rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-container">
+      <div class="logo-group">
+        <div class="logo-badge">EGO</div>
+        <div class="logo-title">
+          <h1>Ensemble Generators Ontology</h1>
+          <p>Biosim.cz Repository Standard Vocabulary</p>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="#browse">Browse Terms</a>
+        <a href="#matrix">Engine Matrix</a>
+        <a href="#downloads">Downloads</a>
+        <a href="https://biosim.cz" target="_blank">Biosim.cz Portal ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <main class="container">
+
+    <!-- Hero Search -->
+    <section class="hero">
+      <h2>Discover & Annotate Conformational Ensembles</h2>
+      <p>A unified, FAIR-compliant ontology for physics-based molecular dynamics, machine learning ensemble generators (BioEmu, ESMFlow, SAM(t), AlphaFlow, SPEAD), and dynamical descriptors.</p>
+      
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" class="search-input" placeholder="Search terms by ID (e.g. EGO:012100), software (BioEmu), or concept (diffusion)..." />
+      </div>
+
+      <div class="quick-stats">
+        <div class="stat-pill">Prefix: <span>EGO:</span></div>
+        <div class="stat-pill">Total Terms: <span id="statTerms">32</span></div>
+        <div class="stat-pill">ML & MD Engines: <span id="statEngines">18</span></div>
+        <div class="stat-pill">OBO & W3C OWL: <span>Verified</span></div>
+      </div>
+    </section>
+
+    <!-- Content Sections Grid -->
+    <div class="sections-grid">
+
+      <!-- Left Sidebar: Taxonomy Tree -->
+      <aside class="card">
+        <div class="card-title">
+          <span>Hierarchy & Categories</span>
+          <span style="font-size: 0.8rem; color: var(--text-dim);">Tree view</span>
+        </div>
+        <ul class="tree-nav" id="treeNav">
+          <!-- Populated by JS -->
+        </ul>
+      </aside>
+
+      <!-- Right Main: Terms & Matrix -->
+      <section class="card">
+        <div class="tab-bar">
+          <button class="tab-btn active" id="tabTermsBtn">Ontology Terms</button>
+          <button class="tab-btn" id="tabMatrixBtn">Parameter Matrix (MD & ML)</button>
+          <button class="tab-btn" id="tabExportsBtn">Biosim.cz Exports</button>
+        </div>
+
+        <!-- Tab 1: Terms List -->
+        <div id="tabTermsView">
+          <div class="terms-list" id="termsList">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Tab 2: Matrix View -->
+        <div id="tabMatrixView" style="display: none;">
+          <div class="table-container">
+            <table class="matrix-table" id="matrixTable">
+              <!-- Populated by JS -->
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 3: Downloads & API -->
+        <div id="tabExportsView" style="display: none;">
+          <h3 style="font-size: 1.2rem; margin-bottom: 0.5rem; color: #fff;">Formal FAIR Downloads & Registries</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">Download the full ontology in W3C OWL 2 Turtle, OBO 1.4, CSV Matrix, or JSON-LD context schema for Biosim.cz repository deployment.</p>
+
+          <div class="download-grid">
+            <a href="biosim_ego_ontology.ttl" download class="btn-download">
+              <span>📄</span> Turtle (`.ttl`)
+            </a>
+            <a href="biosim_ego_ontology.obo" download class="btn-download">
+              <span>🧬</span> OBO Format (`.obo`)
+            </a>
+            <a href="biosim_ego_matrix.csv" download class="btn-download">
+              <span>📊</span> CSV Matrix (`.csv`)
+            </a>
+            <a href="biosim_ego_schema.jsonld" download class="btn-download">
+              <span>🌐</span> JSON-LD Context (`.jsonld`)
+            </a>
+          </div>
+
+          <h4 style="font-size: 1rem; margin-top: 2rem; margin-bottom: 0.5rem; color: var(--accent-cyan);">Sample Biosim.cz Invenio JSON-LD Payload</h4>
+          <div class="snippet-box">
+<pre>{
+  "@context": "http://biosim.cz/ontology/EGO_schema.jsonld",
+  "@type": "ConformationalEnsemble",
+  "generatorName": "BioEmu",
+  "generatorCategory": "ScoreDiffusionGenerator",
+  "targetPdbId": "1DHA",
+  "targetUniProtId": "P0A3G3",
+  "ensembleSize": 150,
+  "diffusionSteps": 500,
+  "physicalClashScore": 0.012,
+  "wassersteinDistanceW2": 0.34
+}</pre>
+          </div>
+        </div>
+
+      </section>
+
+    </div>
+
+    <!-- Downloads Banner -->
+    <section id="downloads" style="margin-top: 4rem;" class="card">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+        <div>
+          <h3 style="font-size: 1.3rem; color: #fff;">ELIXIR-CZ & OBO Foundry Integration</h3>
+          <p style="color: var(--text-muted); font-size: 0.92rem;">Registered under prefix `EGO:` with cross-references to EDAM, CHMO, MOLSIM, and MDO.</p>
+        </div>
+        <div style="display: flex; gap: 1rem;">
+          <a href="biosim_ego_ontology.ttl" download class="btn-download">Download RDF Turtle</a>
+          <a href="biosimcz_architecture_integration.md" target="_blank" class="btn-download" style="border-color: var(--accent-purple);">Architecture Spec ↗</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Term Detail Modal -->
+  <div class="modal-overlay" id="termModal">
+    <div class="modal-body">
+      <button class="modal-close" id="modalClose">✕</button>
+      <div id="modalContent">
+        <!-- JS filled -->
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2026 Biosim.cz Consortium | Loschmidt Laboratories, Masaryk University, RECETOX, ELIXIR-CZ. Licensed under CC BY 4.0.</p>
+  </footer>
+
+  <!-- JavaScript Application Logic -->
+  <script>
+    const EGO_DATA = [
+      { id: "EGO:000000", label: "Conformational Ensemble", category: "Base Root", desc: "A statistical or time-resolved distribution of three-dimensional molecular structures representing the conformational flexibility of a biological macromolecule.", xref: ["EDAM:data_3870"] },
+      { id: "EGO:010000", label: "Ensemble Generator", category: "Generator Category", desc: "A computational algorithm, physical simulation framework, or experimental protocol used to sample conformational ensembles.", xref: ["EDAM:operation_2476"] },
+      { id: "EGO:011000", label: "Physics-Based Generator", category: "Physics Generator", desc: "Generators based on physical force fields and integration of equations of motion or stochastic sampling.", xref: ["CHMO:0000095"] },
+      { id: "EGO:011100", label: "Explicit Solvent MD", category: "Physics Generator", desc: "All-atom MD simulation performed in explicit aqueous solvent boxes (GROMACS, AMBER, OpenMM, NAMD).", xref: ["CHMO:0000096"] },
+      { id: "EGO:011200", label: "Enhanced Sampling MD", category: "Physics Generator", desc: "MD methods utilizing biased potentials or temperature scaling (REMD, Metadynamics, GaMD).", xref: [] },
+      { id: "EGO:011300", label: "Coarse-Grained MD", category: "Physics Generator", desc: "Simulations mapping groups of atoms into effective pseudo-beads (MARTINI, SIRAH).", xref: [] },
+      { id: "EGO:012000", label: "Machine Learning Generator", category: "ML Generator", desc: "Generative machine learning models trained on structural data or physical trajectories to output ensembles directly from sequence.", xref: [] },
+      { id: "EGO:012100", label: "Score & Diffusion Generator", category: "ML Generator", desc: "Generative diffusion models sampling conformational space by reversing SDEs (BioEmu, Str2Str, EigenFold).", xref: [] },
+      { id: "EGO:012200", label: "Flow Matching Generator", category: "ML Generator", desc: "Continuous normalizing flow models learning vector fields between simple distributions and protein state space (ESMFlow, AlphaFlow).", xref: [] },
+      { id: "EGO:012300", label: "Subsampling ML Generator", category: "ML Generator", desc: "Generating diverse structures by perturbing or subsampling MSAs fed into deep learning predictors (AF2-MSA, ColabFold, SPEAD).", xref: [] },
+      { id: "EGO:012400", label: "Variational Latent Generator", category: "ML Generator", desc: "Generators operating in low-dimensional continuous latent representations (DynamicVAE, DiGA).", xref: [] },
+      { id: "EGO:012500", label: "Transformer Autoregressive Generator", category: "ML Generator", desc: "Autoregressive attention models predicting sequential structural tokens (SAM(t)).", xref: [] },
+      { id: "EGO:020000", label: "Biophysical Context & Target", category: "Target Context", desc: "The biological system, structural state, or environmental conditions under which the ensemble is generated.", xref: [] },
+      { id: "EGO:021000", label: "Globular Protein Ensemble", category: "Target Context", desc: "Ensemble sampling local thermal fluctuations around well-defined tertiary folds.", xref: [] },
+      { id: "EGO:022000", label: "Intrinsically Disordered System", category: "Target Context", desc: "Ensemble describing highly flexible, intrinsically disordered proteins or regions (IDPs/IDRs).", xref: [] },
+      { id: "EGO:023000", label: "Conformational Switch Ensemble", category: "Target Context", desc: "Ensemble capturing distinct functional states, active/inactive transitions, or cryptic pocket openings.", xref: [] },
+      { id: "EGO:030000", label: "Execution Parameters", category: "Parameters", desc: "Technical parameters, control options, force fields, and sampling settings governing ensemble generation.", xref: ["MOLSIM_000100"] },
+      { id: "EGO:000101", label: "Score / Diffusion Timesteps", category: "ML Control", desc: "Diffusion timesteps, noise schedule beta_t, and guidance weight w (BioEmu, Str2Str).", xref: ["IAO:0000064"] },
+      { id: "EGO:000102", label: "Flow ODE Integration Step Size", category: "ML Control", desc: "ODE integration step size dt and solver tolerances for continuous normalizing flows (ESMFlow, AlphaFlow).", xref: ["IAO:0000064"] },
+      { id: "EGO:000103", label: "MSA Subsampling Depth (max_seq)", category: "ML Control", desc: "MSA depth parameters including max_seq and max_extra_seq used in sequence perturbation (SPEAD, ColabFold).", xref: ["EDAM:data_1384"] },
+      { id: "EGO:000104", label: "Latent Sampling Temperature", category: "ML Control", desc: "Scaling factor T_latent applied to latent space prior sampling (DynamicVAE).", xref: ["IAO:0000064"] },
+      { id: "MDO:000101", label: "Integration Timestep", category: "MD Control", desc: "Physical integration step dt (e.g. 2.0 fs in GROMACS, AMBER, OpenMM).", xref: ["MOLSIM_000101"] },
+      { id: "MDO:000201", label: "Thermostat Type", category: "MD Control", desc: "Thermostat algorithm (v-rescale, Langevin, Nose-Hoover) and coupling time.", xref: ["MOLSIM_000201"] },
+      { id: "MDO:000301", label: "Barostat Type", category: "MD Control", desc: "Barostat algorithm (Parrinello-Rahman, Berendsen, Monte Carlo) and pressure.", xref: ["MOLSIM_000301"] },
+      { id: "EGO:040000", label: "Descriptors & Quality Metrics", category: "Descriptors", desc: "Quantitative physical descriptors, flexibility profiles, covariance matrices, and steric quality metrics.", xref: [] },
+      { id: "EGO:044100", label: "Physical Clash Score", category: "Quality Metric", desc: "Optional quality metric: ratio of severe steric overlaps or C-alpha clash violations (<2.0 A) per conformation.", xref: ["EDAM:data_3914"] },
+      { id: "EGO:041200", label: "Root Mean Square Fluctuation", category: "Residue Metric", desc: "Per-residue spatial fluctuation profile RMSF computed across conformational snapshots.", xref: ["EDAM:data_0883"] },
+      { id: "EGO:041300", label: "Dynamical Flexibility Index", category: "Residue Metric", desc: "Perturbative resilience index DFI capturing long-range functional communication.", xref: ["Kohout 2026"] },
+      { id: "EGO:041400", label: "Dynamic Cross-Correlation (DCCM)", category: "Matrix Metric", desc: "Positional covariance matrix DCCM describing domain motion correlations.", xref: ["Kohout 2026"] },
+      { id: "EGO:041500", label: "2-Wasserstein Distance (W2)", category: "Comparison Metric", desc: "Statistical distance W2 metric comparing ML ensemble conformational distribution against MD reference.", xref: ["Kohout 2026"] }
+    ];
+
+    const MATRIX_DATA = [
+      { id: "MDO:000101", name: "Integration Timestep", category: "MD Control", unit: "s", gromacs: "dt = 0.002", amber: "dt = 0.002", openmm: "LangevinIntegrator(0.002*ps)", bioemu: "N/A", esmflow: "N/A", samt: "N/A", alphaflow: "N/A" },
+      { id: "MDO:000102", name: "Total Samples / Steps", category: "MD/ML Control", unit: "dimensionless", gromacs: "nsteps = 5000000", amber: "nstlim = 5000000", openmm: "simulation.step(5M)", bioemu: "num_samples = 150", esmflow: "num_samples = 150", samt: "num_samples = 150", alphaflow: "num_samples = 150" },
+      { id: "EGO:000101", name: "Score / Diffusion Timesteps", category: "ML Control", unit: "dimensionless", gromacs: "N/A", amber: "N/A", openmm: "N/A", bioemu: "num_steps = 500", esmflow: "N/A", samt: "N/A", alphaflow: "N/A" },
+      { id: "EGO:000102", name: "Flow ODE Step Size", category: "ML Control", unit: "dimensionless", gromacs: "N/A", amber: "N/A", openmm: "N/A", bioemu: "N/A", esmflow: "step_size = 0.01", samt: "N/A", alphaflow: "steps = 50" },
+      { id: "EGO:000103", name: "MSA Subsampling Depth", category: "ML Control", unit: "dimensionless", gromacs: "N/A", amber: "N/A", openmm: "N/A", bioemu: "N/A", esmflow: "N/A", samt: "N/A", alphaflow: "max_seq = 16" },
+      { id: "EGO:044100", name: "Physical Clash Score", category: "Quality Metric", unit: "ratio", gromacs: "Enforced by FF", amber: "Enforced by FF", openmm: "Enforced by FF", bioemu: "clash_threshold = 0.05", esmflow: "clash_threshold = 0.05", samt: "clash_threshold = 0.05", alphaflow: "clash_threshold = 0.05" },
+      { id: "EGO:041200", name: "Root Mean Square Fluctuation", category: "Descriptor", unit: "Å / m", gromacs: "gmx rmsf -res", amber: "cpptraj rmsf", openmm: "mdtraj.rmsf()", bioemu: "MDTraj C-alpha RMSF", esmflow: "MDTraj C-alpha RMSF", samt: "MDTraj C-alpha RMSF", alphaflow: "MDTraj C-alpha RMSF" }
+    ];
+
+    // DOM Elements
+    const searchInput = document.getElementById("searchInput");
+    const termsList = document.getElementById("termsList");
+    const matrixTable = document.getElementById("matrixTable");
+    const treeNav = document.getElementById("treeNav");
+    const termModal = document.getElementById("termModal");
+    const modalContent = document.getElementById("modalContent");
+    const modalClose = document.getElementById("modalClose");
+
+    // Tabs
+    const tabTermsBtn = document.getElementById("tabTermsBtn");
+    const tabMatrixBtn = document.getElementById("tabMatrixBtn");
+    const tabExportsBtn = document.getElementById("tabExportsBtn");
+    const tabTermsView = document.getElementById("tabTermsView");
+    const tabMatrixView = document.getElementById("tabMatrixView");
+    const tabExportsView = document.getElementById("tabExportsView");
+
+    // Render Terms Cards
+    function renderTerms(data) {
+      termsList.innerHTML = "";
+      if (data.length === 0) {
+        termsList.innerHTML = `<div style="grid-column: 1/-1; text-align: center; color: var(--text-dim); padding: 3rem;">No matching ontology terms found.</div>`;
+        return;
+      }
+
+      data.forEach(term => {
+        const card = document.createElement("div");
+        card.className = "term-card";
+        card.onclick = () => openTermModal(term);
+
+        const xrefHtml = term.xref.map(x => `<span class="xref-badge">${x}</span>`).join(" ");
+
+        card.innerHTML = `
+          <div class="term-header">
+            <span class="term-id">${term.id}</span>
+            <span class="term-category">${term.category}</span>
+          </div>
+          <div class="term-name">${term.label}</div>
+          <div class="term-desc">${term.desc}</div>
+          <div class="term-xref">${xrefHtml}</div>
+        `;
+
+        termsList.appendChild(card);
+      });
+    }
+
+    // Render Matrix Table
+    function renderMatrix() {
+      let html = `
+        <thead>
+          <tr>
+            <th>Term ID</th>
+            <th>Term Name</th>
+            <th>Category</th>
+            <th>Unit</th>
+            <th>GROMACS</th>
+            <th>AMBER</th>
+            <th>OpenMM</th>
+            <th>BioEmu</th>
+            <th>ESMFlow</th>
+            <th>SAM(t)</th>
+            <th>AlphaFlow</th>
+          </tr>
+        </thead>
+        <tbody>
+      `;
+
+      MATRIX_DATA.forEach(row => {
+        html += `
+          <tr>
+            <td><span class="term-id">${row.id}</span></td>
+            <td><strong>${row.name}</strong></td>
+            <td><span class="term-category">${row.category}</span></td>
+            <td style="font-family: var(--font-mono); color: var(--text-muted);">${row.unit}</td>
+            <td><span class="code-cell">${row.gromacs}</span></td>
+            <td><span class="code-cell">${row.amber}</span></td>
+            <td><span class="code-cell">${row.openmm}</span></td>
+            <td><span class="code-cell">${row.bioemu}</span></td>
+            <td><span class="code-cell">${row.esmflow}</span></td>
+            <td><span class="code-cell">${row.samt}</span></td>
+            <td><span class="code-cell">${row.alphaflow}</span></td>
+          </tr>
+        `;
+      });
+
+      html += `</tbody>`;
+      matrixTable.innerHTML = html;
+    }
+
+    // Render Tree View
+    function renderTree() {
+      const treeStructure = [
+        { label: "Ensemble Generator Taxonomy", id: "EGO:010000", sub: [
+          { label: "Physics-Based Generators", id: "EGO:011000" },
+          { label: "Machine Learning Generators", id: "EGO:012000" },
+          { label: "Hybrid & Multiscale", id: "EGO:013000" }
+        ]},
+        { label: "Biophysical Target Context", id: "EGO:020000", sub: [
+          { label: "Globular Protein Ensembles", id: "EGO:021000" },
+          { label: "Intrinsically Disordered Systems", id: "EGO:022000" },
+          { label: "Conformational Switches", id: "EGO:023000" }
+        ]},
+        { label: "Execution Parameters", id: "EGO:030000", sub: [
+          { label: "ML Control Parameters", id: "EGO:000101" },
+          { label: "MD Simulation Controls", id: "MDO:000101" }
+        ]},
+        { label: "Descriptors & Quality Metrics", id: "EGO:040000", sub: [
+          { label: "Physical Clash Score (Optional)", id: "EGO:044100" },
+          { label: "RMSF & Flexibility Profiles", id: "EGO:041200" },
+          { label: "2-Wasserstein Distance (W2)", id: "EGO:041500" }
+        ]}
+      ];
+
+      treeNav.innerHTML = "";
+      treeStructure.forEach(cat => {
+        const li = document.createElement("li");
+        li.className = "tree-item";
+
+        const node = document.createElement("div");
+        node.className = "tree-node";
+        node.onclick = () => {
+          const sub = li.querySelector(".tree-sub");
+          if (sub) sub.classList.toggle("open");
+        };
+
+        node.innerHTML = `
+          <div class="tree-label">
+            <span>📂</span> ${cat.label}
+          </div>
+          <span class="tree-badge">${cat.id}</span>
+        `;
+
+        const subUl = document.createElement("ul");
+        subUl.className = "tree-sub open";
+
+        cat.sub.forEach(child => {
+          const childLi = document.createElement("li");
+          childLi.style.listStyle = "none";
+          childLi.innerHTML = `
+            <div class="tree-node" onclick="filterByTerm('${child.id}')">
+              <div class="tree-label"><span>📄</span> ${child.label}</div>
+              <span class="tree-badge">${child.id}</span>
+            </div>
+          `;
+          subUl.appendChild(childLi);
+        });
+
+        li.appendChild(node);
+        li.appendChild(subUl);
+        treeNav.appendChild(li);
+      });
+    }
+
+    // Modal
+    function openTermModal(term) {
+      modalContent.innerHTML = `
+        <div style="display: flex; gap: 0.8rem; align-items: center; margin-bottom: 0.5rem;">
+          <span class="term-id" style="font-size: 1rem; padding: 0.3rem 0.8rem;">${term.id}</span>
+          <span class="term-category">${term.category}</span>
+        </div>
+        <h2 style="font-size: 1.8rem; color: #fff; margin-bottom: 1rem;">${term.label}</h2>
+        <p style="color: var(--text-muted); font-size: 1.05rem; margin-bottom: 1.5rem;">${term.desc}</p>
+        
+        <h4 style="color: var(--accent-cyan); margin-bottom: 0.5rem;">Formal IRI & Namespace</h4>
+        <div class="snippet-box">http://biosim.cz/ontology/${term.id.replace(':', '_')}</div>
+
+        <h4 style="color: var(--accent-cyan); margin-top: 1.5rem; margin-bottom: 0.5rem;">Cross-References</h4>
+        <div style="display: flex; gap: 0.5rem;">
+          ${term.xref.map(x => `<span class="xref-badge" style="font-size: 0.9rem; padding: 0.3rem 0.6rem;">${x}</span>`).join("") || '<span style="color: var(--text-dim);">No direct xref</span>'}
+        </div>
+
+        <h4 style="color: var(--accent-cyan); margin-top: 1.5rem; margin-bottom: 0.5rem;">W3C Turtle (`.ttl`) Representation</h4>
+        <div class="snippet-box">
+ego:${term.id.replace(':', '_')} a owl:Class ;
+    rdfs:label "${term.label}"@en ;
+    rdfs:comment "${term.desc}"@en .
+        </div>
+      `;
+      termModal.classList.add("open");
+    }
+
+    modalClose.onclick = () => termModal.classList.remove("open");
+    termModal.onclick = (e) => { if (e.target === termModal) termModal.classList.remove("open"); };
+
+    // Search Filter
+    searchInput.addEventListener("input", (e) => {
+      const q = e.target.value.toLowerCase().trim();
+      const filtered = EGO_DATA.filter(t => 
+        t.id.toLowerCase().includes(q) ||
+        t.label.toLowerCase().includes(q) ||
+        t.desc.toLowerCase().includes(q) ||
+        t.category.toLowerCase().includes(q)
+      );
+      renderTerms(filtered);
+    });
+
+    function filterByTerm(id) {
+      searchInput.value = id;
+      const filtered = EGO_DATA.filter(t => t.id === id || t.category.toLowerCase().includes(id.toLowerCase()));
+      renderTerms(filtered.length ? filtered : EGO_DATA);
+    }
+
+    // Tabs switching
+    tabTermsBtn.onclick = () => {
+      tabTermsBtn.classList.add("active");
+      tabMatrixBtn.classList.remove("active");
+      tabExportsBtn.classList.remove("active");
+      tabTermsView.style.display = "block";
+      tabMatrixView.style.display = "none";
+      tabExportsView.style.display = "none";
+    };
+
+    tabMatrixBtn.onclick = () => {
+      tabMatrixBtn.classList.add("active");
+      tabTermsBtn.classList.remove("active");
+      tabExportsBtn.classList.remove("active");
+      tabMatrixView.style.display = "block";
+      tabTermsView.style.display = "none";
+      tabExportsView.style.display = "none";
+    };
+
+    tabExportsBtn.onclick = () => {
+      tabExportsBtn.classList.add("active");
+      tabTermsBtn.classList.remove("active");
+      tabMatrixBtn.classList.remove("active");
+      tabExportsView.style.display = "block";
+      tabTermsView.style.display = "none";
+      tabMatrixView.style.display = "none";
+    };
+
+    // Init
+    renderTerms(EGO_DATA);
+    renderMatrix();
+    renderTree();
+  </script>
+</body>
+</html>

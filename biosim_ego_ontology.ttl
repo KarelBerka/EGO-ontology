@@ -1,0 +1,211 @@
+@prefix : <http://biosim.cz/ontology/EGO_> .
+@prefix ego: <http://biosim.cz/ontology/EGO_> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix edam: <http://edamontology.org/> .
+
+<http://biosim.cz/ontology/EGO> a owl:Ontology ;
+    dc:title "Ensemble Generators Ontology (EGO)"@en ;
+    dc:description "A comprehensive ontology for categorizing and annotating molecular conformational ensemble generators, simulation parameters, biophysical targets, and dynamical descriptors in Biosim.cz."@en ;
+    owl:versionInfo "1.0.0" ;
+    dc:creator "Biosim.cz Consortium / Loschmidt Laboratories / RECETOX / Masaryk University" ;
+    dc:license <https://creativecommons.org/licenses/by/4.0/> .
+
+#################################################################
+#    Annotation Properties
+#################################################################
+
+dc:title a owl:AnnotationProperty .
+dc:description a owl:AnnotationProperty .
+dc:creator a owl:AnnotationProperty .
+dc:license a owl:AnnotationProperty .
+skos:exactMatch a owl:AnnotationProperty .
+skos:closeMatch a owl:AnnotationProperty .
+
+#################################################################
+#    Classes
+#################################################################
+
+### Base Roots
+
+ego:000000 a owl:Class ;
+    rdfs:label "Conformational Ensemble"@en ;
+    rdfs:comment "A statistical or time-resolved distribution of three-dimensional molecular structures representing the conformational flexibility of a biological macromolecule."@en ;
+    skos:exactMatch edam:data_3870 .
+
+ego:010000 a owl:Class ;
+    rdfs:label "Ensemble Generator"@en ;
+    rdfs:subClassOf ego:000000 ;
+    rdfs:comment "A computational algorithm, physical simulation framework, or experimental protocol used to sample conformational ensembles."@en ;
+    skos:exactMatch edam:operation_2476 .
+
+ego:020000 a owl:Class ;
+    rdfs:label "Biophysical Context and Target"@en ;
+    rdfs:subClassOf ego:000000 ;
+    rdfs:comment "The biological system, structural state, or environmental conditions under which the ensemble is generated."@en .
+
+ego:030000 a owl:Class ;
+    rdfs:label "Ensemble Metadata and Execution Parameters"@en ;
+    rdfs:subClassOf ego:000000 ;
+    rdfs:comment "Technical parameters, control options, force fields, and sampling settings governing ensemble generation."@en .
+
+ego:040000 a owl:Class ;
+    rdfs:label "Dynamical Descriptors and Quality Metrics"@en ;
+    rdfs:subClassOf ego:000000 ;
+    rdfs:comment "Quantitative physical descriptors, flexibility profiles, covariance matrices, and steric quality metrics evaluated over an ensemble."@en .
+
+### 1. Ensemble Generator Taxonomy (ego:010000)
+
+ego:011000 a owl:Class ;
+    rdfs:label "Physics-Based Generator"@en ;
+    rdfs:subClassOf ego:010000 ;
+    rdfs:comment "Generators based on physical force fields and integration of equations of motion or stochastic sampling."@en ;
+    skos:exactMatch <http://purl.obolibrary.org/obo/CHMO_0000095> .
+
+ego:011100 a owl:Class ;
+    rdfs:label "Explicit Solvent Molecular Dynamics"@en ;
+    rdfs:subClassOf ego:011000 ;
+    rdfs:comment "All-atom MD simulation performed in explicit aqueous solvent boxes (e.g., GROMACS, AMBER, OpenMM, NAMD)."@en ;
+    skos:exactMatch <http://purl.obolibrary.org/obo/CHMO_0000096> .
+
+ego:011200 a owl:Class ;
+    rdfs:label "Enhanced Sampling Molecular Dynamics"@en ;
+    rdfs:subClassOf ego:011000 ;
+    rdfs:comment "MD methods utilizing biased potentials or temperature scaling to accelerate conformational transition sampling (e.g., REMD, Metadynamics, GaMD)."@en .
+
+ego:011300 a owl:Class ;
+    rdfs:label "Coarse-Grained Molecular Dynamics"@en ;
+    rdfs:subClassOf ego:011000 ;
+    rdfs:comment "Simulations mapping groups of atoms into effective pseudo-beads to extend simulation timescales (e.g., MARTINI, SIRAH)."@en .
+
+ego:012000 a owl:Class ;
+    rdfs:label "Machine Learning Ensemble Generator"@en ;
+    rdfs:subClassOf ego:010000 ;
+    rdfs:comment "Generative machine learning models trained on structural data or physical trajectories to output conformational ensembles directly from sequence or structure."@en .
+
+ego:012100 a owl:Class ;
+    rdfs:label "Score and Diffusion Generator"@en ;
+    rdfs:subClassOf ego:012000 ;
+    rdfs:comment "Generative diffusion models sampling conformational space by reversing a continuous stochastic differential equation (e.g., BioEmu, Str2Str, EigenFold)."@en .
+
+ego:012200 a owl:Class ;
+    rdfs:label "Flow Matching Generator"@en ;
+    rdfs:subClassOf ego:012000 ;
+    rdfs:comment "Continuous normalizing flow models learning deterministic vector fields between simple distributions and protein state space (e.g., ESMFlow, AlphaFlow, FlowFold)."@en .
+
+ego:012300 a owl:Class ;
+    rdfs:label "Subsampling ML Generator"@en ;
+    rdfs:subClassOf ego:012000 ;
+    rdfs:comment "Methodologies generating diverse structures by perturbing or subsampling multiple sequence alignments (MSAs) or templates fed into deep learning predictors (e.g., AF2-MSA, ColabFold-subsampling, SPEAD, AF-Cluster)."@en .
+
+ego:012400 a owl:Class ;
+    rdfs:label "Variational Latent Space Generator"@en ;
+    rdfs:subClassOf ego:012000 ;
+    rdfs:comment "Generators operating in low-dimensional continuous latent representations using Variational Autoencoders or GANs (e.g., DynamicVAE, DiGA, IdpGAN)."@en .
+
+ego:012500 a owl:Class ;
+    rdfs:label "Transformer Autoregressive Generator"@en ;
+    rdfs:subClassOf ego:012000 ;
+    rdfs:comment "Autoregressive attention models predicting sequential structural tokens or conformational distributions (e.g., SAM(t))."@en .
+
+ego:013000 a owl:Class ;
+    rdfs:label "Hybrid and Multiscale Generator"@en ;
+    rdfs:subClassOf ego:010000 ;
+    rdfs:comment "Workflows integrating ML predictions with physical relaxation, Markov State Models (MSMs), or ML-seeded MD trajectories."@en .
+
+ego:014000 a owl:Class ;
+    rdfs:label "Experimental Ensemble Generator"@en ;
+    rdfs:subClassOf ego:010000 ;
+    rdfs:comment "Structural ensembles derived directly from experimental measurements (e.g., NMR ensembles, Cryo-EM 3D flexibility distributions, SAXS EOM)."@en .
+
+### 2. Biophysical Context (ego:020000)
+
+ego:021000 a owl:Class ;
+    rdfs:label "Globular Protein Ensemble"@en ;
+    rdfs:subClassOf ego:020000 ;
+    rdfs:comment "Ensemble sampling local thermal fluctuations around well-defined tertiary folds."@en .
+
+ego:022000 a owl:Class ;
+    rdfs:label "Intrinsically Disordered System Ensemble"@en ;
+    rdfs:subClassOf ego:020000 ;
+    rdfs:comment "Ensemble describing highly flexible, intrinsically disordered proteins or regions (IDPs/IDRs)."@en .
+
+ego:023000 a owl:Class ;
+    rdfs:label "Conformational Switch Ensemble"@en ;
+    rdfs:subClassOf ego:020000 ;
+    rdfs:comment "Ensemble capturing distinct functional states, active/inactive transitions, or cryptic pocket openings."@en .
+
+ego:024000 a owl:Class ;
+    rdfs:label "Multimolecular Complex Ensemble"@en ;
+    rdfs:subClassOf ego:020000 ;
+    rdfs:comment "Ensemble describing conformational variability in protein-protein, protein-ligand, or nucleic acid assemblies."@en .
+
+### 3. Execution Parameters (ego:030000)
+
+ego:031000 a owl:Class ;
+    rdfs:label "Machine Learning Generation Parameters"@en ;
+    rdfs:subClassOf ego:030000 ;
+    rdfs:comment "Hyperparameters controlling generative neural inference."@en .
+
+ego:031100 a owl:Class ;
+    rdfs:label "Diffusion Schedule and Guidance Weight"@en ;
+    rdfs:subClassOf ego:031000 ;
+    rdfs:comment "Number of reverse diffusion timesteps, noise schedule beta_t, and classifier-free guidance weight w."@en .
+
+ego:031200 a owl:Class ;
+    rdfs:label "Flow Integration Step Size"@en ;
+    rdfs:subClassOf ego:031000 ;
+    rdfs:comment "ODE integration step size dt and solver tolerances for continuous normalizing flows."@en .
+
+ego:031300 a owl:Class ;
+    rdfs:label "MSA Subsampling Depth Parameter"@en ;
+    rdfs:subClassOf ego:031000 ;
+    rdfs:comment "MSA depth parameters including max_seq and max_extra_seq used in sequence perturbation."@en .
+
+ego:031400 a owl:Class ;
+    rdfs:label "Latent Sampling Temperature Parameter"@en ;
+    rdfs:subClassOf ego:031000 ;
+    rdfs:comment "Scaling factor T_latent applied to latent space prior sampling."@en .
+
+ego:032000 a owl:Class ;
+    rdfs:label "Molecular Dynamics Simulation Parameters"@en ;
+    rdfs:subClassOf ego:030000 ;
+    rdfs:comment "Physical integration and thermodynamic controls."@en ;
+    skos:exactMatch <http://emx.molsim.org/ontology#MOLSIM_000100> .
+
+### 4. Descriptors and Quality Metrics (ego:040000)
+
+ego:041000 a owl:Class ;
+    rdfs:label "Global Ensemble Descriptor"@en ;
+    rdfs:subClassOf ego:040000 ;
+    rdfs:comment "Macroscopic metrics computed across the entire ensemble (e.g., RMSD distribution, Radius of Gyration Rg, Free Energy Surface FES)."@en .
+
+ego:042000 a owl:Class ;
+    rdfs:label "Residue Flexibility Profile"@en ;
+    rdfs:subClassOf ego:040000 ;
+    rdfs:comment "Per-residue dynamic profiles including Root Mean Square Fluctuation (RMSF), Dynamical Flexibility Index (DFI), and Shortest Path Map (SPM)."@en .
+
+ego:043000 a owl:Class ;
+    rdfs:label "Covariance Matrix Descriptor"@en ;
+    rdfs:subClassOf ego:040000 ;
+    rdfs:comment "Pairwise residue-residue positional motion matrices such as Dynamic Cross-Correlation Matrix (DCCM)."@en .
+
+ego:044000 a owl:Class ;
+    rdfs:label "Physical Quality and Steric Filter Metric"@en ;
+    rdfs:subClassOf ego:040000 ;
+    rdfs:comment "Steric and geometric validity checks performed on generated structures."@en .
+
+ego:044100 a owl:Class ;
+    rdfs:label "Physical Clash Score"@en ;
+    rdfs:subClassOf ego:044000 ;
+    rdfs:comment "Optional quality metric: ratio of severe steric overlaps or C-alpha clash distance violations (<2.0 Angstrom) per conformation."@en ;
+    skos:closeMatch edam:data_3914 .
+
+ego:045000 a owl:Class ;
+    rdfs:label "Ensemble Comparison Metric"@en ;
+    rdfs:subClassOf ego:040000 ;
+    rdfs:comment "Statistical distances comparing generated ensembles against MD references or experimental data (e.g., 2-Wasserstein W2 distance, Spearman correlation, Perceptual gain)."@en .
